@@ -89,6 +89,18 @@ If you want to add and remove language features individual, you need to #undef a
 
 `#define HASSTRINGARRAYS`
 
+`#define HASTIMER`
+
+`#define HASEVENTS`
+
+`#define HASERRORHANDLING`
+
+`#define HASMSTAB`
+
+`#define HASARRAYLIMIT`
+
+`#define HASSTRUCT`
+
 If all of these macros are undef, the core language set is Palo Alto Tinybasic. Defining any of them adds functions: 
 
 * HASAPPLE1: strings, 1d arrays, all commands related with it, logical expressions, peek and poke
@@ -106,6 +118,12 @@ If all of these macros are undef, the core language set is Palo Alto Tinybasic. 
 * HASIOT: string functions VAL, INSTR, STR to parse input, NETSTAT for network control, SLEEP for deep sleep modes. More features planned here. 
 * HASMULTIDIM: 2d arrays. 
 * HASSTRINGARRAYS: 1d arrays of strings. This is an extension of HASMULTIDIM.
+* HASTIMER: Run background timers and change the program flow with it
+* HASEVENTS: Change the program flow on interrupts and external events
+* HASERRORHANDLING: Change the program flow if errors occur 
+* HASMSTAB: The TAB command works MS style 
+* HASARRAYLIMIT: Array limits can be changed
+* HASSTRUCT: Structured programming with WHILE, UNTIL, SWITCH and block IF statements
 
 The language features are fairly independent and can be activated in any combinations. There may be combinations which are more useful than others. 
 
