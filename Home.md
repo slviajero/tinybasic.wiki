@@ -14,6 +14,8 @@ The language is described in [Altair BASIC. ](http://www.virtualaltair.com/virtu
 
 The implementation here grew beyond the Apple Integer BASIC language set and now offers floating point, printing, terminal support, Arduino I/O and file I/O as optional language set. Networking and some IoT features are also added. Storing in and running programs from EEPROM is possible on the AVR platforms. SPI RAM can be used to build a 32kB computer based on an Arduino UNO. Building standalone computers is possible. [See the project page for more info on what one can do with this piece of software.](https://github.com/slviajero/tinybasic/wiki/Projects:-How-to-use-BASIC-on-Arduinos)
 
+Only after I completed most of the work, I discovered how similar the approach is to the [Cromecon 10 Structured BASIC](https://github.com/slviajero/tinybasic/blob/main/docs/An%20Introduction%20to%20Structured%20BASIC%20for%20the%20Cromemco%20C-10.pdf). It is the only full featured "old time" BASIC I know that uses substring notation. While this BASIC dialect is much more advanced than my work, it seems to be based on the same concepts. The Cromecon 10 was no commercial success. It disappeared rapidly and I didn't know about it back then. The BASIC, however, is just what I would have like to have in the old times.
+
 The interpreter runs on Arduino AVR 8bit and 32 bit platform. Systems like ESP8266 and ESP32 are supported as well as the SAMD and MbedOS microcontrollers. STM32 and the Infineon XMC platform has been added recently. Raspbian is also supported including some basic I/O through the wiringPI library. 
 
 The current released version is 1.4. It comes with binaries for DOS, Mac, Windows, and Raspbian.
