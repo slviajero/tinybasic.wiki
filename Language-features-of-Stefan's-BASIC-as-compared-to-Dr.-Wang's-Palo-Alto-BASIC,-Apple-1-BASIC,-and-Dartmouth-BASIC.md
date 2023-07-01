@@ -57,7 +57,7 @@ If the HASMULTIDIM option is set, arrays can be two dimensional. HASSTRINGARRAYS
 
 ## Structures programming extension 
 
-WHILE, WEND, REPEAT, UNTIL are implemented now in a first version. An experimental SWITCH, CASE statement similar to C is added as well.
+WHILE, WEND, REPEAT, UNTIL are implemented now in a first version. An experimental SWITCH, CASE statement similar to C is added as well. DO and DEND can group statements for multi line IF.
 
 ## Main differences to Palo Alto BASIC  
 * \# is replaced by <>. 
