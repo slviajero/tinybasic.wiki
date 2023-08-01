@@ -88,6 +88,8 @@ This board is ideal for a small standalone computer.
 
 Supports LittleFS now for an internal filesystem with BASIC. Wifi and MQTT supported. No EEPROM emulation support yet but external I2C EEPROM of course fully supported.
 
+![R4 boards](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_6817.png)
+
 **Arduino R4 MINIMA**
 
 The best platform for BASIC from Arduino. Fully compatible with the UNO boards and shields. There is approximately 26 kB of BASIC memory available with the full floating point BASIC installed. Great for all kind of applications. 
