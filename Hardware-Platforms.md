@@ -6,6 +6,7 @@ Main platforms are
 - Mac
 - Arduino AVR 
 - Arduino 32 bit SAM(D) and Mbed
+- Arduino R4 with NRENESA chipset
 - ESP8266
 - ESP32
 
@@ -86,6 +87,10 @@ The 32 bit workhorse of the Arduinos. Ideal for TFT based standalone systems. Se
 This board is ideal for a small standalone computer. 
 
 Supports LittleFS now for an internal filesystem with BASIC. Wifi and MQTT supported. No EEPROM emulation support yet but external I2C EEPROM of course fully supported.
+
+**Arduino R4 MINIMA 
+
+The best platform for BASIC from Arduino. Fully compatible with the UNO boards and shields. There is approximately 26 kB of BASIC memory available with the full floating point BASIC installed. Great for all kind of applications. Will be the major platform for BASIC in the future.
 
 ## ESP8266 and ESP32
 
