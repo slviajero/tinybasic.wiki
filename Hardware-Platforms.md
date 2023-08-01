@@ -88,13 +88,15 @@ This board is ideal for a small standalone computer.
 
 Supports LittleFS now for an internal filesystem with BASIC. Wifi and MQTT supported. No EEPROM emulation support yet but external I2C EEPROM of course fully supported.
 
-**Arduino R4 MINIMA**
+**Arduino R4 MINIMA and Wifi**
 
 The best platform for BASIC from Arduino. Fully compatible with the UNO boards and shields. There is approximately 26 kB of BASIC memory available with the full floating point BASIC installed. Great for all kind of applications. 
 
 The real time clock is supported by BASIC by default. MCUFRIED type parallel display shields are tested successfully (with my patched MCUFRIEND library). Will test more shields and applications for it in the future.
 
 ![R4 boards](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_6817.png)
+
+Wifi is work in progress right now.
 
 ## ESP8266 and ESP32
 
