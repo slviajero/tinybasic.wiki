@@ -1,3 +1,23 @@
+# Basic Version 2.x
+
+## Arduino, ESP and the likes
+
+Import the folder `IoTBasic` to the Arduino IDE. You will want to check and edit the files language.h to select the language features you want and then hardware.h for the hardware features. Then compile and upload. The definitions for the hardware and the language are identical to the 1.x versions. Please look further below for more explanations. 
+
+## Mac, Linux, Windows MINGW and all the rest that can fork() and exec()
+
+Compile basic.c with 
+
+gcc basic.c runtime.c -lm 
+
+after setting language and hardware definitions just like on Arduino. Also, the Raspberry specific functions are still there is described below. 
+
+## MSDOS
+
+This is not supported for version 2 any more. 
+
+# Basic Version 1.x
+
 ## Arduino, ESP and the likes
 
 Import the folder `IoTBasic` to the Arduino IDE. `IotBasic.ino` is strictly identical to basic.c of the POSIX OSes. In addition to this there are three more files. `basic.h` is the standard header file. It is identical to the `basic.h` of the POSIX OSes. All Arduino hardware and device specific code has been moved to `hardware-arduino.h`. In addition to it, there is `wifisettings.h`. T
