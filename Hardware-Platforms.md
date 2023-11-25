@@ -116,6 +116,8 @@ These boards with a UNO form factor are also really cheap and very useful. They 
 
 Read this tutorial to see what can be done with BASIC and one of these boards: https://create.arduino.cc/projecthub/sl001/the-10-euro-iot-computer-with-esp-8266-e93681
 
+More info on the board, in particular, the pinout https://cyaninfinite.com/getting-started-with-the-wemos-d1-esp8266-wifi-board/
+
 **ESP32 Wroom and C3**
 
 ![ESP32 Dev Board](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4501.png)
