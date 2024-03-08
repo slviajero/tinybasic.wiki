@@ -26,9 +26,10 @@ There are 26 variables denoted by letters A through Z. There is also a single ar
 
 ### Functions
 
-For the time being, there are only 3 functions: ABS(X) gives the absolute value of X.
-RND(X) gives a random number between 1 and X (inclusive).
-SIZE gives the number of bytes left unused by the program.
+For the time being, there are only 3 functions: 
+* ABS(X) gives the absolute value of X.
+* RND(X) gives a random number between 1 and X (inclusive).
+* SIZE gives the number of bytes left unused by the program.
 
 ### Arithmetic and Compare Operators
 
@@ -166,14 +167,13 @@ There are only three error conditions in TINY BASIC. The statement with the erro
 **Error Corrections**
 
 If you notice an error in typing before you hit the CR. you can delete the last character by the Rub-Out key or delete the entire line by the Alt-Mode key. Tiny basic will echo a backslash for each Rub-Out. Echo for Alt-Mode consists of a LF, a CR, and an up-arrow.
-To correct a statement, you can retype the statement number and the correct commands. Tiny Basic will replace the old statement with the new one.
-To delete a statement, type the statement number and a CR only.
-Verify the corrections by "LIST nnnn" and hit the Control-C key while the line is being printed.
+To correct a statement, you can retype the statement number and the correct commands. Tiny Basic will replace the old statement with the new one. To delete a statement, type the statement number and a CR only. Verify the corrections by "LIST nnnn" and hit the Control-C key while the line is being printed.
 
 **FOR and NEXT Commands**
 
 FOR X=A+1 TO 3*B STEP C-1
-The variable X is set to the value of the expression A + 1. The values of the expressions (not the expres- sions themselves) 3 * B and C-1 are remembered. The name of the variable X. the statement number and the position of this command within the statement are also remembered. Execution then continues the normal way until a NEXT command is encountered.
+The variable X is set to the value of the expression A + 1. The values of the expressions (not the expressions themselves) 3 * B and C-1 are remembered. The name of the variable X. the statement number and the position of this command within the statement are also remembered. Execution then continues the normal way until a NEXT command is encountered.
+
 The STEP can be positive, negative or even zero. The word STEP and the expression following it can be omitted if the desired STEP is + 1.
 
 NEXT X
@@ -188,7 +188,7 @@ This command stops the execution of the program and returns control to direct co
 
 **Direct Commands**
 
-As defined earlier, a statement consists of a statement number followed by commands. If the state- ment number is missing, or if it is 0, the commands will be executed after you have typed the CR. All the com- mands described above can be used as direct commands. There are three more commands that can be used as direct command but not as part of a statement:
+As defined earlier, a statement consists of a statement number followed by commands. If the statement number is missing, or if it is 0, the commands will be executed after you have typed the CR. All the commands described above can be used as direct commands. There are three more commands that can be used as direct command but not as part of a statement:
 
 RUN
 will start to execute the program starting at the lowest statement number.
