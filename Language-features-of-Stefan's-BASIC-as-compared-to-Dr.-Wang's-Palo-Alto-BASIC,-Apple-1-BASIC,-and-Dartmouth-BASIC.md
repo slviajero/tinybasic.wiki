@@ -59,12 +59,20 @@ If the HASMULTIDIM option is set, arrays can be two dimensional. HASSTRINGARRAYS
 
 WHILE, WEND, REPEAT, UNTIL are implemented now in a first version. An experimental SWITCH, CASE statement similar to C is added as well. DO and DEND can group statements for multi line IF.
 
-## Main differences to Palo Alto BASIC  
+## Multiline functions 
+
+DEF FN type function statements can be extended to multiline functions using a DEF FN :  RETURN value : DEND construct.
+
+## Main differences to Palo Alto BASIC 
+ 
 * \# is replaced by <>. 
 * (Almost) all commands can be executed interactively.
-* LOAD and SAVE are present even in the minimal language set for EEPROM storage
+* LOAD and SAVE are present even in the minimal language set for EEPROM storage.
+* RND starts at 1 on Palo Alto and at 0 in IoT BASIC.
+* The memory array @ starts at 0 in Palo Alto BASIC and at 1 at IoT BASIC.
 
 ## Main differences to Apple Integer BASIC
+
 * \# is replaced by <>.
 * The AUTO and DEL editor commands are not implemented (yet).
 * HIMEM is constants but cannot be assigned, LOMEM is removed.
@@ -75,7 +83,12 @@ WHILE, WEND, REPEAT, UNTIL are implemented now in a first version. An experiment
 * Number arrays can be 2d. 
 * Variable names can be two letters (was not there in Apple 1 but later yes)
 
+## Compatibility settings
+
+BASIC tries to be compatible to Apple 1 BASIC. There are minor differences between Palo Alto BASIC, Apple 1 BASIC and MS type BASICs like the one on a C64. The differences are the lower index of the array, the lower index of random and display of integer numbers. The SET command can be used 
+
 ## Concepts taken over from one of the two which are unusual for a modern BASIC interpreter
+
 * The @() array from Palo Alto has been ported. This array allows access to the free memory as one big array. 
 * Steve Wozniak's string and substring syntax has been implemented (see the Apple 1 manual for details). It is an elegant way of dealing with strings at the price of making string arrays impossible.
 * The TAB statement has been implemented from Apple Integer BASIC to print tables. It is a command and not a part of PRINT like in other dialects.
@@ -111,7 +124,7 @@ WHILE, WEND, REPEAT, UNTIL are implemented now in a first version. An experiment
 Among the forgotten things around BASIC is the ECMA standard of a minimal BASIC from 1978  
 [[ECMA55]](https://github.com/slviajero/tinybasic/blob/main/misc/ECMA-55_1st_edition_january_1978.pdf). It was am effort to generate a standard BASIC when Microsoft had already set the de facto standard. I still find the document interesting. My BASIC implements the ECMA 55 standard with the following exceptions.
 
-- Arrays canbe one or two dimensional. 
+- Arrays can be one or two dimensional. 
 - Arrays start at 1. The OPTION BASE mechanism is implemented as SET command to start the indexing at 0.
 - String variable initialize to a fixed length of 32 and not 18.
 - Error handling is much more tolerant than the ECMA standard recommends.
