@@ -14,5 +14,9 @@ https://stackoverflow.com/questions/57672568/sdl2-on-raspberry-pi-without-x/
 
 http://[members.chello.at/~easyfilter/bresenham.c](http://members.chello.at/~easyfilter/bresenham.c)
 
+### Networking on ESP
+
+https://github.com/arduino-libraries/Ethernet/blob/master/examples/AdvancedChatServer/AdvancedChatServer.ino
+
 
 
