@@ -18,5 +18,16 @@ http://[members.chello.at/~easyfilter/bresenham.c](http://members.chello.at/~eas
 
 https://github.com/arduino-libraries/Ethernet/blob/master/examples/AdvancedChatServer/AdvancedChatServer.ino
 
+### The new Arduino project hub
+
+https://projecthub.arduino.cc/?f=1
+
+### Things I build with BASIC 
+
+https://www.instructables.com/member/slviajero/instructables/
+
+https://www.hackster.io/sl001
+
+https://projecthub.arduino.cc/sl001/216d059e-7d6d-4f61-972a-18805118046a
 
 
