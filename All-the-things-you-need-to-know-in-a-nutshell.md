@@ -4,7 +4,7 @@ This is my attempt to create a BASIC interpreter from scratch using minimal memo
 
 The program is written in C. The interpreter uses a set of global variables, an own stack and a static memory array for optimal memory use. Unlike many BASIC interpreters, strings are character arrays which stay in one memory location.
 
-Arithmetic is 16 bit integer by default on AVR, 32 bit on ESP and RP2040. It can be changed to any other value. Float is fully supported on all platforms with 32 bit accuracy. The full set of logical expresssions with NOT, AND, OR is implemented C style. Conditions are part of the arithemtic and not separate like in many BASIC dialects. This makes the call stack of the recursive descent deeper but simplifies other code.
+Float is fully supported on all platforms with 32 bit accuracy. The full set of logical expresssions with NOT, AND, OR is implemented C style or MS BASIC style.
 
 The interpreted can be compiled with standard gcc on almost any architecture or in the Arduino IDE.
 
@@ -12,7 +12,7 @@ Read the manual for further infos https://github.com/slviajero/tinybasic/blob/ma
 
 ## Language features in a nutshell
 
-The language is now fully compatible to Palo Alto BASIC and Apple Integer BASIC. Floating point and Dartmouth BASIC language features can be switched on. At the beginning of `basic.c` there is a section so switch on features and language sets. 
+The language is now fully compatible to Palo Alto BASIC and Apple Integer BASIC. Floating point and Dartmouth BASIC language features can be switched on. At the beginning of `language.h` there is a section so switch on features and language sets. 
 
 16bit, 32 bit and 64 bit arithmetic possible with the respective number ranges. 32 bit and 64 bit float is also possible. The internal typedef number_t and the compiler flag HASFLOAT controls this.
 
