@@ -16,15 +16,15 @@ The language is now fully compatible to Palo Alto BASIC and Apple Integer BASIC.
 
 16bit, 32 bit and 64 bit arithmetic possible with the respective number ranges. 32 bit and 64 bit float is also possible. The internal typedef number_t and the compiler flag HASFLOAT controls this.
 
-26 integer variable A-Z stored in a static array. In addition to this a heap of dynamic variables is added like in Apple 1 BASIC. Variable names can be A-Z[0-9,A-Z] for variables, strings and arrays. Array indices start with 1. Optionally they can be switched to begin with 0. Arrays can be as big as the memory permits.
+In the Tinybasic variant 26 integer variable A-Z stored in a static array. 
+
+The full language set supports In a heap of dynamic variables is added like in Apple 1 BASIC. Variable names can be either restricted to A-Z[0-9,A-Z] or extended to longer variable names. Default maximum name length in the full language set is 16. Array indices start with 1. Optionally they can be switched to begin with 0. Arrays and strings can be as big as the memory permits.
 
 An array @() gives access to the entire fre memory. (See Dr. Wang BASIC in my Wiki). On an Arduino @E() has a similar purpose. It gives access to the EEPROM.
 
 Strings and general arrays are placed on a heap. If a string is used without dimenioning it is created with a default length of 32. Arrays are created with a default size of 10. Auto dimensioning of arrays was taken from ECMA BASIC. DIM can be used to create any size of string or arrays as long as there is enough memory.
 
 @$ is a predefined string. It is stored in the same memory location as the input buffer and overwritten on user input.
-
-Access to the static vars A-Z, the string @$, and the array @() is approximately 30% faster than to the objects stored on the heap.
 
 Expressions include basic arithmetic, conditions and logical operators AND, OR, NOT.
 
@@ -62,11 +62,9 @@ Radio modules are showcased here [https://github.com/slviajero/tinybasic/tree/ma
 
 ## Arithmetic and types
 
-The program was originally written with a 16 bit arithmetic 8 bit machine in mind. This can be changed by defining the types `number_t`, `address_t`, and changing the constant `strindexsize`. `number_t` is the arithmetic type, including the stack and variables. `address_t` controls the addressing of memory. 32 and 64 bit arithmetics have been tested on all platforms. `number_t` always as to be at least as big as `address_t`. `strindexsize` is the length of strings. Setting it to 1 creates 1 byte string code allowing a maximum string length of 255. Setting it to two changes the maximum string length to 65535. 
+The program was originally written with a 16 bit arithmetic 8 bit machine in mind. This can be changed by defining the types `number_t`, `address_t`, and changing the constant `strindexsize`. `number_t` is the arithmetic type, including the stack and variables. `address_t` controls the addressing of memory. 32 and 64 bit arithmetics have been tested on all platforms. `number_t` always as to be at least as big as `address_t`. `strindexsize` is the length of strings. Setting it to 1 creates 1 byte string code allowing a maximum string length of 255. Setting it to two changes the maximum string length to 65535. This is the default.
 
 `number_t` can be set to a float but this should only be done through the HASFLOAT definition. Although the code is mostly number type independent, input and output functions differ for floats and numbers as basic types.
-
-Floating point numbers currently have to be of the format number[[.]number][Enumber]. There always needs to be a leading digit. 0.2 would be a valid number but .2 is not. 
 
 ## Supported systems 
 
