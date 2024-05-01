@@ -12,6 +12,16 @@ gcc basic.c runtime.c -lm
 
 after setting language and hardware definitions just like on Arduino. Also, the Raspberry specific functions are still there is described below. 
 
+On an Raspberry, depending on the Wiring library you use 
+
+`gcc basic.c -lm -lwiringPi`
+
+or 
+
+`gcc basic.c -lm -lpigpiod_lf2`
+
+will do the job. 
+
 ## MSDOS
 
 This is not supported for version 2 any more. 
