@@ -24,7 +24,11 @@ will do the job.
 
 ## MSDOS
 
-This is not supported for version 2 any more. 
+MSDOS can be compiled with the Turbo C 2.0 compiler. Best use the prepared fileset in https://github.com/slviajero/tinybasic/tree/main/Basic2/MSDOS which is tested against the compiler in DOSBOX. 
+
+Command line is
+
+`tcc basic.c runtime.c -lm`
 
 # Basic Version 1.x
 
