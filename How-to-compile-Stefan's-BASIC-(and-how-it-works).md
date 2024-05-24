@@ -66,6 +66,8 @@ Slightly exotic port. Use the dosify script on a Mac on `basic.c`, `basic.h`, `h
 
 Version 1.3 runs on DOS and a binary will be supplied in the release. Version 1.4 fully test and CATALOG now working on DOS.
 
+# Common features of Basic Version 2.x and Basic 1.x
+
 ## Language features
 
 The language is build to be scalable from small to big. Which features are present is decided at compile time in the language feature section. This section in the code starts with
