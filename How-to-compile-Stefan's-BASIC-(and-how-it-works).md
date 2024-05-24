@@ -8,7 +8,7 @@ Import the folder `IoTBasic` to the Arduino IDE. You will want to check and edit
 
 Compile basic.c with 
 
-gcc basic.c runtime.c -lm 
+`gcc basic.c runtime.c -lm` 
 
 after setting language and hardware definitions just like on Arduino. Also, the Raspberry specific functions are still there is described below. 
 
@@ -28,7 +28,7 @@ MSDOS can be compiled with the Turbo C 2.0 compiler. Best use the prepared files
 
 Command line is
 
-`tcc basic.c runtime.c -lm`
+`tcc basic.c runtime.c`
 
 # Basic Version 1.x
 
