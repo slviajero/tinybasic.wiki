@@ -7,6 +7,7 @@ Main platforms are
 - Arduino AVR 
 - Arduino 32 bit SAM(D) and Mbed
 - Arduino R4 with NRENESA chipset
+- Arduino GIGA (new 02/2025)
 - ESP8266
 - ESP32
 
@@ -97,6 +98,10 @@ The real time clock is supported by BASIC by default. MCUFRIED type parallel dis
 ![R4 boards](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_6817.png)
 
 Wifi is work in progress right now.
+
+**Arduino GIGA R1**
+
+Another superb platform for BASIC. Supported so far is USB storage, the real time clock and all core functions of BASIC. More hardware will be tested and integrated soon. 
 
 ## ESP8266 and ESP32
 
