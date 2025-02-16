@@ -25,6 +25,9 @@ Platforms that work but that I test only in major release
 - XMC1100
 - STM32F4
 
+Not supported
+- STM31F1. The interpreter can be compiled and runs with the Blue Pill boards with both available cores the STM32duino core and the more common original core from STMicroelectronics. BUT. BUT. BUT: there are many faulty fake clones around for this board. Serial over USB does not run reliably with the STM core if you have one of them (https://github.com/stm32duino/Arduino_Core_STM32/issues/2055). With the STM32duino core the 128kB flash boards are not supported. In other words, you need to do a lot of trial and error for your hardware. In my opinion, it is not worth the effort. Use a EPS32 or a rp2040. Much better. 
+
 ## Arduino
 
 Most genuine Arduino board and their clones are supported. I admire the solid work the Arduino engineers have done to build and integrate these boards with the software.
@@ -101,7 +104,9 @@ Wifi is work in progress right now.
 
 **Arduino GIGA R1**
 
-Another superb platform for BASIC. Supported so far is USB storage, the real time clock and all core functions of BASIC. More hardware will be tested and integrated soon. 
+Another superb platform for BASIC. Supported so far is USB storage, the real time clock and all core functions of BASIC. Memory is loaded correctly, and of course SPI and displays work. Wifi runs and can sent MQTT messages. 
+
+This is another great board for BASIC. 
 
 ## ESP8266 and ESP32
 
