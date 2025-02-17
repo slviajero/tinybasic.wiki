@@ -209,6 +209,8 @@ OS information in this repo https://github.com/stm32duino/Arduino_Core_STM32
 
 BASIC supports the board now, including the EEPROM feature. It has 16 kB of buffered EEPROM emulation. Memory size 64KB by default. Bigger is possible. The SD card slot with SDIO interface is supported with the STM32SD library. Built-in real time clock is supported. The STM32RTC and STM32LowPower libraries are both needed.
 
+With release 2.0 I also ported for the STM32F103 blue pill boards. 20 kB memory and 128 kB flash variants are tested. 1kB EEPROM emulation, real time clock works. Deep sleep code compiles, automatic memory detection also works. BASIC runs with 12.7 kB memory on these boards, as I reserve a lot for stack, in case USB is used. Fake blue pill boards have serious issues with the USB serial code. I only ported and tested the UART serial as my boards are broken. 
+
 ## EPaper with ESP32
 
 ![EPaper](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4233.png)
