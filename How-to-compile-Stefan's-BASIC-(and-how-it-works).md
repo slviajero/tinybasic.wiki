@@ -2,7 +2,15 @@
 
 ## Arduino, ESP and the likes
 
-Import the folder `IoTBasic` to the Arduino IDE. You will want to check and edit the files language.h to select the language features you want and then hardware.h for the hardware features. Then compile and upload. The definitions for the hardware and the language are identical to the 1.x versions. Please look further below for more explanations. 
+Import the folder `IoTBasic` to the Arduino IDE. You will want to check and edit the files language.h to select the language features you want and then hardware.h for the hardware features. Then compile and upload. 
+
+Unlike 1.x, version 2.x has predefined hardware definitions and language features for many supported boards. The interpreter can simply be compiled and uploaded without any changes in the configuration files hardware.h and language.h.
+
+The small Arduino platforms like the UNO will get an Integer BASIC and have EEPROM support predefined. Bigger boards like the Mega and above will have the full BASIC language set, which means a floating point BASIC with many features. 
+
+ESP boards will have a SPIFF filesystem, RP2040 a LittleFS filesystem predefined.
+
+The definitions for the hardware and the language are identical to the 1.x versions. They can be set by hand. To do this undef the macro HARDWAREHEURISTICS in hardware.h and LANGUAGEHEURISTICS in language.h.
 
 ## Mac, Linux, Windows MINGW and all the rest that can fork() and exec()
 
@@ -137,6 +145,19 @@ If you want to add and remove language features individual, you need to #undef a
 
 `#define HASSTRUCT`
 
+`#define HASMSSTRINGS`
+
+`#define HASMULTILINEFUNCTIONS`
+
+`#define HASEDITOR`
+
+`#define HASTINYBASICINPUT`
+
+`#define HASLONGNAMES `
+
+`#define HASHELP`
+
+
 If all of these macros are undef, the core language set is Palo Alto Tinybasic. Defining any of them adds functions: 
 
 * HASAPPLE1: strings, 1d arrays, all commands related with it, logical expressions, peek and poke
@@ -160,6 +181,12 @@ If all of these macros are undef, the core language set is Palo Alto Tinybasic. 
 * HASMSTAB: The TAB command works MS style 
 * HASARRAYLIMIT: Array limits can be changed
 * HASSTRUCT: Structured programming with WHILE, UNTIL, SWITCH and block IF statements
+* HASMSSTRINGS: String function like MS i.e. RIGHT, LEFT, MID 
+* HASMULTILINEFUNCTIONS: function can have many lines. 
+* HASEDITOR: a simple line editor
+* HASTINYBASICINPUT: INPUT can take variables and formulae 
+* HASLONGNAMES: long names for functions and variables
+* HASHELP: display the commands BASIC has.
 
 The language features are fairly independent and can be activated in any combinations. There may be combinations which are more useful than others. 
 
@@ -171,7 +198,7 @@ After the language feature setting you will see a macro MEMSIZE. It is normally 
 
 For setting the hardware features open `hardware-arduino.h`. 
 
-`#undef USESPICOSERIAL `
+`#undef ARDUINOPICOSERIAL `
 
 `#undef ARDUINOPS2`
 
@@ -179,9 +206,13 @@ For setting the hardware features open `hardware-arduino.h`.
 
 `#undef ARDUINOZX81KBD`
 
+`#undef ARDUINOI2CKBD`
+
+`#undef GIGAUSBKBD`
+
 `#undef ARDUINOPRT`
 
-`#define DISPLAYCANSCROLL`
+`#undef DISPLAYCANSCROLL`
 
 `#undef ARDUINOLCDI2C`
 
@@ -193,6 +224,8 @@ For setting the hardware features open `hardware-arduino.h`.
 
 `#undef ARDUINOMCUFRIEND`
 
+`#undef ARDUINOEDP47`
+
 `#undef ARDUINOGRAPHDUMMY`
 
 `#undef LCDSHIELD`
@@ -201,7 +234,11 @@ For setting the hardware features open `hardware-arduino.h`.
 
 `#undef ARDUINOVGA`
 
-`#define ARDUINOEEPROM`
+`#undef TFTESPI`
+
+`#undef ARDUINOEEPROM`
+
+`#undef ARDUINOI2CEEPROM`
 
 `#undef ARDUINOEFS`
 
@@ -209,13 +246,23 @@ For setting the hardware features open `hardware-arduino.h`.
 
 `#undef ESPSPIFFS`
 
+`#undef ESP32FAT`
+
 `#undef RP2040LITTLEFS`
 
 `#undef STM32SDIO`
 
+`#undef GIGAUSBFS`
+
 `#undef ARDUINORTC`
 
+`#undef ARDUINORTCEMULATION`
+
+`#undef ARDUINOTONEEMULATION`
+
 `#undef ARDUINOWIRE`
+
+`#undef ARDUINOSIMPLEWIRE`
 
 `#undef ARDUINOWIRESLAVE`
 
@@ -223,11 +270,11 @@ For setting the hardware features open `hardware-arduino.h`.
 
 `#undef ARDUINOETH`
 
-`#undef ARDUINOMQTT`
+`#undef ARDUINOMQTT `
 
 `#undef ARDUINOSENSORS`
 
-`#undef ARDUINOSPIRAM`
+`#undef ARDUINOSPIRAM `
 
 `#undef STANDALONE`
 
@@ -235,10 +282,12 @@ For setting the hardware features open `hardware-arduino.h`.
 
 The BASIC interpreter code has quite a few device drivers and heuristics for typical hardware configurations build in. The macros in this section of the code steer these heuristics. In standard hardware configurations they should work without further chances of the code. 
 
-* USEPICOSERIAL: use the picoserial for serial communications on Arduino 168 and 328 based platforms. Save memory and flash. Good for small systems. Only works on the 8bit AVR platforms with simple UARTS like Uno or Mega2560. Not very portable.
+* ARDUINOPICOSERIAL: use the picoserial for serial communications on Arduino 168 and 328 based platforms. Save memory and flash. Good for small systems. Only works on the 8bit AVR platforms with simple UARTS like Uno or Mega2560. Not very portable.
 * ARDUINOPS2: use a PS2 keyboard, there are standard pins defined for this which can be changed in the code. Needs the (patched) PS2Keyboard library.
 * ARDUINOUSBKBD: USB keyboards on a DUE. Very raw. Not tested well. German keymap included. Needs the KeyboardController library. 
 * ARDUINOZX81KBD: the keyboard of the Sinclair ZX81 on an Arduino. Needs the ZX81Keyboard library.
+* ARDUINOI2CKBD: the serial keyboard of the T-Deck and other keyboards using I2C
+* GIGAUSBKBD: the USB keyboard of the GIGA board
 * ARDUINOPRT: activate a second serial port for printing or to connect other devices. Software Serial is used on Arduino UNO and Nano with some standard pins, DUE and MEGA use the existing second UART channel.
 * DISPLAYCANSCROLL: this setting is relevant in combination with the display definitions. In essence, it creates a screen buffer and handles refresh of displays. 
 * ARDUINOLCDI2C: connect a display using the I2C port, supports 4x20 displays, can be adapted 2x16 or other dimensions. Needs the LiquidCrystal_I2C library.
@@ -246,18 +295,25 @@ The BASIC interpreter code has quite a few device drivers and heuristics for typ
 * ARDUINOILI9488: ILI9488 SPI display with 480x320 resolution. Needs Adafruit_GFX and the ILI9488 library.
 * ARDUINOSSD1306: small OLEDs with I2C interface. Needs U8g2lib.
 * ARDUINOMCUFRIEND: the standard parallel TFTs. Needs MCUFRIEND_kbv.
+* ARDUINOEDP47: experimental E-Paper support 
 * ARDUINOGRAPHDUMMY: a graphics dummy. No operations for all graphics functions. Needed to test the code.
 * LCDSHIELD: support for the standard LCD shield, buttons and display functions are available in BASIC. Needs LiquidCrystal.
 * ARDUINOTFT: support of a SD1963 TFT display and CTE TFT shield for Arduino DUE and MEGA 256 including optionally the SD cards in the shield or display. Needs UTFT.
 * ARDUINOVGA: ESP32 VGA display with the TTGO VGA card version 1.4. Needs FabGL. 
 * ARDUINOEEPROM: EEPROM support including external EEPROMS in real time clocks, can remain activated even if there is no EEPROM.
+* ARDUINOI2CEEPROM: serial EEPROMs on I2C.
 * ARDUINOEFS: activate external EEPROMS via I2C as a filesystem. Independent of ARDUINOEEPROM. Needs the EepromFS library.
 * ARDUINOSD: SD card filesystem support for Arduino MEGA 265, DUE, ESP8266 and ESP32. Low memory boards like the UNO and NANO are not supported.
 * ESPSPIFFS: SPIFFS filesystem support for the build in filesystem of an ESP8266 or ESP32. Cannot be used together with ARDUINOSD. You can have one or the other.
+* ESP32FAT: FAT filesystem on modern ESP32 boards
 * RP2040LITTLEFS: Little FS on RP2040 systems (and only on them).
 * STM32SDIO: support for SD cards on STM32F4 boards. These cards use the SDIO interface and need a special library STM32SD. 
+* GIGAUSBFS: the USB filesystem of the GIGA board
 * ARDUINORTC: connect a DS3231 clock via I2C. Clock EEPROM access is supported. The EEPROM of the clock added to the internal EEPROM. 
+* ARDUINORTCEMULATION: emulate a real time clock using the internal clock of the Arduino.
+* ARDUINOTONEEMULATION: emulate TONE in platforms that don't have if
 * ARDUINOWIRE: use I2C directly via the BASIC I/O logic (OPEN, CLOSE, ....) 
+* ARDUINOSIMPLEWIRE: a simple Wire code without the file sytem 
 * ARDUINOWIRESLAVE: act as a slave on the I2C bus.
 * ARDUINORF24: activate RF2401 wireless support - send and receive messages implemented. Needs the RF2401 library.
 * ARDUINOETH: use an Ethernet adapter for networking. Needs the Arduino Ethernet library. 
