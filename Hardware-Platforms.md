@@ -316,15 +316,11 @@ A LCD shield / UNO based standalone computer.
 
 ![Shielded UNO](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4223.png?raw=true)
 
-Further infos on this project: https://create.arduino.cc/projecthub/sl001/basic-on-arduinos-5b4e24
-
 ### AIM65 lookalike 
 
 A standalone computer with a 4x20 display and a thermo printer based on a MEGA 265.
 
 ![Rockwell AIM65](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4331.png)
-
-Further infos on this project: https://create.arduino.cc/projecthub/sl001/aim65-lookalike-computer-from-scratch-8d94d6
 
 ### The TFT/DUE machine
 
@@ -332,23 +328,17 @@ A standalone computer with a TFT screen based on an Arduino DUE.
 
 ![TFT Based system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4228.png?raw=true)
 
-Further infos on this project: https://create.arduino.cc/projecthub/sl001/homecomputer-from-scratch-a04fb9
-
 ### VGA based computer
 
 The FabGL library makes it possible to build real VGA system based on an ESP32 CPU. 
 
 ![VGA ESP32 system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4403.png) 
 
-Further infos on this project: https://create.arduino.cc/projecthub/sl001/a-vga-computer-based-on-esp32-and-fabgl-with-sound-graphics-976894
-
 ### The 10 Euro IoT computer 
 
 A system build on the old Wemos D1 UNO lookalike boards integrated with a low cost SD and clock shield.
 
 ![Wemos Based computer](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4428.png)
-
-Further infos on this project: https://create.arduino.cc/projecthub/sl001/the-10-euro-iot-computer-with-esp-8266-e93681
 
 ## Speed and performance
 
