@@ -64,6 +64,15 @@ The use of ESPSPIFFS has to be configured at upload of BASIC in the Arduino IDE.
 
 Support for LittleFS on RP2040 is added using the LittleFS POSIX API. All BASIC file commands supported.
 
+## ESP32FAT
+
+This filesystem is supported on the ESP32S3 boards like the T-Deck.
+
+## GIGA USB FAT
+
+On a Giga, a USB stick with a FAT filesystem can be mounted. It has to be plugged in at boot time.
+
+
 ## Autoexec on Arduino and ESP
 
 Any system with a file storage has autorun now. The file `autoexec.bas` is automatically executed after start of the system. An autoexec program can be interrupted with '#'.
