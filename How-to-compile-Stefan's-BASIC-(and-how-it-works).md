@@ -2,9 +2,7 @@
 
 ## Arduino, ESP and the likes
 
-Import the folder `IoTBasic` to the Arduino IDE. You will want to check and edit the files language.h to select the language features you want and then hardware.h for the hardware features. Then compile and upload. 
-
-Unlike 1.x, version 2.x has predefined hardware definitions and language features for many supported boards. The interpreter can simply be compiled and uploaded without any changes in the configuration files hardware.h and language.h.
+Import the folder `IoTBasic` to the Arduino IDE. You may want to check and edit the files language.h to select the language features you want and then hardware.h for the hardware features. For a quick start, no complicated configuration is needed any more in these files. There are heuristics chossing the right language set and basic hardware configurations for you. Just compile and upload. 
 
 The small Arduino platforms like the UNO will get an Integer BASIC and have EEPROM support predefined. Bigger boards like the Mega and above will have the full BASIC language set, which means a floating point BASIC with many features. 
 
@@ -92,7 +90,7 @@ The language is build to be scalable from small to big. Which features are prese
 
 `#undef	BASICTINYWITHFLOAT`
 
-These 5 language sets are predefined. You can set one of them and ignore the individual settings. 
+These 5 language sets are predefined. You can set one of them and ignore the individual settings. In BASIC 2 there is BASICSMALL as an additional feature - it is smaller than BASICSIMPLE. 
 
 * BASICFULL: all language features are included and BASIC is floating point. This is essentially like the home computer BASICs of the past.
 * BASICINTEGER: like BASICFULL but with Integer arithmetic. The precision depends on the platform. 16 bit for AVR, most others 32bit. This can be changed on all platforms.
@@ -196,7 +194,7 @@ After the language feature setting you will see a macro MEMSIZE. It is normally 
 
 ## Hardware definitions
 
-For setting the hardware features open `hardware-arduino.h`. 
+For setting the hardware features open `hardware-arduino.h` (BASIC 1.0) or `hardware.h` (BASIC 2.0 and above).
 
 `#undef ARDUINOPICOSERIAL `
 
@@ -384,142 +382,8 @@ If you want to address more storage you can change address_t to a 32bit type (i.
 
 A third parameter that can be customized here (although I don't recommend it) is **`strindexsize`**. This variable controls the number of bytes reserved in a string to store the length. The default setting is 2 bytes meaning that strings can be at most 65535 characters long. Any other value would also be possible as long as `address_t` can address the entire string.
 
-## Memory footprint of some of the code features.
-
-All this is for 16 bit number code. Using a different number_t changes the memory consumption of some of the structures.
-
-### Table of memory use of the minimal language set
-
-Stack including stack pointer: 32 bytes
-
-Input buffer and pointer to it: 94 bytes
-
-Keyword buffer for progmem access: 32 bytes
-
-Variable storage: 52 bytes
-
-Program storage control: 10 bytes
-
-FOR loop stack: 34 bytes
-
-GOSUB stack: 10 bytes
-
-Arithmetic variables: 8 bytes
-
-Token and erros: 4 bytes
-
-Intepreter state: 1 byte
-
-Random number generator: 2 bytes
-
-String/Array heap control: 2 bytes.
-
-Input/Output flags: 4 byte.
-
-plus some helpers.
-
-This sums up to 300 bytes of interpreter memory with the default settings of maximum GOSUB and FOR stack of 4 levels, arithmetic stack depth of 15 and an input buffer of 92 characters. 
-
-The serial I/O code with need another 184 bytes of memory as it has its own input and output buffers. 
-
-If serial communication is used the naked interpreter needs 418 bytes plus the basic memory defined in MEMSIZE. There is enough space on an Arduino UNO for 1 kB of BASIC memory. 
-
-If picoserial is used another 150 bytes of memory can be saved. The code activated by defining `USEPICOSERIAL` uses existing buffers instead of creating new ones. 
-
-Please ignore the warning of the IDE on low memory for local variables. As most things are done with global variable the local variable stack is small. The biggest memory consumption on local variable comes from the expression function. It is recursive with a fairly high call depth as logical and arithmetic functions are evaluated by one parser. Calling from the top `expression()` to the lowest level `factor()` needs 8 calls i.e. return addresses. 
+To make things a little easier, HAS64BIT is a predefined macro. Setting it will change arithmetic to 64bit. HAS32BITINT changes integer BASICs to 32bit instead of 16 bit on 8bit controllers.
 
 ### Maximum BASIC memory
 
 Theoretical maximum memory is 64 kB if address_t is defined as a 16 bit quantity. Defining address type as a 32 bit quantity increases this into the MB range. 
-
-## Program memory
-
-The BASIC interpreter has been designed to run on really small systems and to be scalable to larger systems. The Arduino UNO still is the baseline. I want the language to be useful for these systems. Several factors control the size of program memory and the available RAM for BASIC.
-
-The minimal configuration would be to #undef all language features and #define USEPICOSERIAL. This generates a plain Palo Alto BASIC which has no knowledge of any Arduino feature. This is about the user experience you got when you loaded your Palo Alto BASIC interpreter on an ALTAIR or IMSAI 8080 computer back in 1975 if you could afford the 2k memory extension (in 1975 memory was really expensive - see https://en.wikipedia.org/wiki/Altair_8800 for more). The Arduino 8 bit executable would be approximately 12 kB. It could run on an Arduino 168.
-
-Activating ARDUNINOIO and ARDUINOEEPROM makes the system a useful BASIC programmed microcontroller. Analog and digital IO is possible now and programs can be saved on the EEPROM. This is way more a ALTAIR could do back then. 
-
-If you have a LCDSHIELD you could even try to set the LCDSHIELD code keeping DISPLAYCANSCROLL undefined. Currently the code compiles to a 15 kB executable. The LCD can be used know and button input is possible. 
-
-If you use BASIC on an UNO you could activate the HASAPPLE1. You get strings and arrays, two character variables and dynamic memory allocation for it. 1000 bytes of BASIC memory are safely possible on an UNO. 
-
-Defining HASSTEFANSEXT adds the several features like POW, SQR. HASTONE and HASPULSE switch on more Arduino IO functions. HASFILEIO is a minimal DOS like command set. All these features activated add up to 20 kb flash on an UNO.
-
-The really memory hungry extensions are ARDUINOTFT with 18 k of flash memory for the UTFT library and ARDUINOSD with 11 kb of flash. These extensions are best used on the larger boards like the Arduino Mega 2560 which I used as a standalone computer.
-
-Another memory hungry feature is floats. HASFLOATS activates the floating point support. It costs approximately 7 kB on an UNO. As a side remark, this shows how memory efficient the programmers in the 70s worked with their all assembler code. The first floating point BASIC interpreters used 8kB of memory for the entire program.
-
-## Interpreter Architecture 
-
-### General Remarks
-
-The program was written wit the the intention to use as little memory as possible, run on really small systems and be as portable as possible. Many things are done by hand without the use of standard libraries. Everything is in C. No C++ language features as used.
-
-Global variables are used as much as possible and the C call stack is avoided to control the memory consumption. Arithmetic is happening on the BASIC stack. Even a full features system will run with a few hundred bytes of free C heap size. 
-
-All layer 2 functions will change the global variables. They cannot be used to store something while calling a function. 
-
-### Key data structures and their use 
-
-_x, y_ are the `number_t` accumulators and _xc, yc_ are the 8 bit accumulators. _z_ is a `number_t` accumulator used for type conversions. It is defined as a structure. _ir_ and _ir2_ are general string index pointer. _top_ is the top of program memory and _here_ is the current position of the interpreter in the code. _st_ is the state of the interpreter. It can be either _interactive_, _run_ or run from _eeprom_. There is a general input buffer _ibuffer_ with an own index _bi_ for processing input commands. A stack of integers _stack_ with a stackpointer _sp_ is used in arithemtic. It should only be accessed through `push()` and `pop()`. The buffer _sbuffer_ is needed for Arduino progmem access and used for number input. 
-
-## How does the interpreter work?
-
-The key function is `nexttoken()`. In interactive mode it reads _ibuffer_ step by step using the pointer _bi,_ does a lexical analysis and after isolation a token it returns. In run mode it calls `gettoken()` and returns the next token from memory for program execution. If a token is found its code is returned in the global variable _token_. If the token has arguments they are returned in _ir, xc, yc, x_.
-
-For a command keyword like PRINT or a single character token like '+' only _token_ is defined after `nexttoken()`. It contains the token code for keywords and the char value for single character tokens. All other registers are undefined after nexttoken(). 
-
-If a string is found the token code is STRING, _ir_ contains a pointer to the string with stripped '"' characters and _x_ is the length of the string. In interactive mode _ir_ points to the input buffer and in run mode it points directly to program memory.
-
-If a number is found the token code is either LINENUMBER or NUMBER. The value of the number is stored in _x_. 
-
-In the function _statement()_ tokens are identified and the worker functions are called. Look for _xget()_ in the code for an example of a very simple worker function. The first thing it does is to call `nexttoken()` and then decide what to do. If the expected token is found the workload code is executed and then `nexttoken()` is called before leaving. **Every worker function must do this because after returning to the `statement()` loop a new token is needed to continue with the execution. If a function doesn't call nexttoken() before returning the interpreter may block.**
-
-## The heap
-
-Variables are put on a heap that growth from the to the memory downward. `bmalloc` and `bfind` do this job for you. Search of a variable is done by using _xc_ and _yc_ to identify the variable and the token value to identify the type. Each variable on the heap needs at least 3 bytes for this header. For strings and arrays the header is followed by the byte length of the object while variables store the value of the integer directly. `bfind` scans the variable table using the size information. If you add commands, avoid using the heap functions directly. The set/get[variable, array, string] functions are a better ways of doing this. Use `DUMP` to see what happens if you add variables.
-
-Objects on the heap are not dynamic. They reserve their fixed maximum length on the heap. This is different from the classical Microsoft BASIC interpreters which implemented dynamic memory management for strings. For small systems and microcontrollers the static implementation has big advantages. No garbage collection is needed and the interpreter can be used for slow real time applications as it always as the same response time. No background garbage collection can slow down or interrupt a program.
-
-## The program storage
-
-Programs are always tokenized. This means that all keywords, the line number, constants and variable names are stored as tokens. Tokens are of type _signed char_. They are followed by a number of arguments. Examples for multibyte tokens in a 8 bit / 16 bit systems would be
-
-Constants like 13456: NUMBER LOWBYTE HIGHBYTE
-
-Line numbers: LINENUMBER LOWBYTE HIGHBYTE
-
-String: STRING LENGTH CHAR1 .. CHARn
-
-Variable: VARIABLE CHAR1 CHAR2
-
-Array: ARRAYVAR CHAR1 CHAR2 ( expression )
-
-String variable: STRINGVAR CHAR1 CHAR2
-
-The BASIC interpreter reads token from the program storage and ignores line numbers. They are treated as terminal symbols, indicating the end of a statement but not as part of a program cursor. The only cursor is _here_ which is the address of the next token to be loaded. _here_ is address_t and in general an unsigned integer. This means that the interpreter doesn't know in which line it is. This is very different from the typical tinybasic implementations for Arduino and elsewhere. These interpreters use line number and text position as a cursor. If the interpreter needs to know in which line it is, it has to use findline() to scan through the program storage. As the program storage is not a chained list but a simple heap, findline() is a compute time expensive function. For this reason loops should be implemented with FOR instead of GOTOs. 
-
-## Timescales, yielding and network functions on ESP8266, ESP32, Arduino MKR and RP2040
-
-On single core ESP based systems the main code has to yield the CPU periodically to allow the system to do necessary background task. An interpreter language like IoT BASIC spends almost all the CPU time in loops. Either it waits for input and output or it processes tokens from the program storage. Not yielding in these loops will crash an ESP8266 fast. 
-
-Yielding and background task handling is encapsulated in the `byield()` function. It is called in the statement loop after every statement and in all input and output loops. The statement loop is runs at a timescale of 40 microseconds depending on the commands and the platform. This is the fastest timescale the interpreter can process. Yielding the CPU in these intervals is more than sufficient. 
-
-Byield also triggers the network helper functions. Currently this is only the MQTT and Ethernet client function. More is to come here. The `byield()` function remembers the last time it has called the helper function in `lastyield`. Calling the network helpers too often will crash the system as the function causes background tasks which need to be completed before it can be called again safely. For this reason the network helper is called every 32 milliseconds followed by a 2 ms delay / yield cycle to give the system time to sort things out in the background. The parameters `YIELDINTERVAL` and `YIELDTIME` control this behaviour.
-
-The BASIC `DELAY` function can also not be handled directly by the Arduino IDE delay() function. As the network helper has to be called periodically, delays are broken down in 1 ms intervals and byield() is triggered every `YIELDINTERVAL` milliseconds. 
-
-A second parameters controls the long term activities. `LONGYIELDINTERVAL` is set to 1000 per default. Everything that needs to be done once per second but not more often is triggered in this part of byield(). Renewing DHCP leases for ethernet systems is one example.
-
-Yielding is particularly critical during I/O operations. Input loops yield after every attempt to read a character. At output the outs() function yields after every line. No yielding is done on a character output level, as the GET and PUT statement will do the yielding anyway. Theoretically, if very long strings (>1kB) are written as one single PRINT statement to a Serial buffer there is still a risk to crash an ESP8266 with the current yield strategy.
-
-In essence, there are 3 relevant timescales in the code
-* 20 microsconds: the timescale of the statement loop and the ESP8266 yielding -> call to byield()
-* 30 milliseconds: the timescale of low level networking (this is compatible with the 100ms beacon interval of Wifi) -> call to yieldfunction()
-* 1 second: slow housekeeping tasks -> call to longyieldfunction()
-
-The 20 microsecond timescale is fairly the same on many architectures. The interpreter can process approximately 50000 BASIC commands per second. The bottleneck is not the CPU speed but the memory bandwidth. For this reason a 80 MHz ESP8266 is not much faster executing the statement loop than a 16 MHz AVR. The ESP beats the AVR by far as soon as 32 bit arithmetic is involved. The fastest systems are STM32F4VE with a token time 1.7 microseconds, reaching 600000 commands per second. The process BASIC in the Mips range. XMC and LGT8 are also fast, they reach 10 microsecond execution speed.
-
-
-
