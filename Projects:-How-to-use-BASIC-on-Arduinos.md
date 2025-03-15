@@ -46,6 +46,8 @@ Read the tutorial [https://create.arduino.cc/projecthub/sl001/aim65-lookalike-co
 
 ## Build a Arduino DUE based standalone 80s style home computer
 
+[Build a 80s Style Home Computer From Scratch](https://www.instructables.com/Build-a-80s-Style-Home-Computer-From-Scratch-From-/)
+
 ![DUE Standalone system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4228.png?raw=true)
 
 While the display based computer in project 3 is nice and easy to build from standard components at virtually no costs, the small display limits its usefulness. When I had completed this project I felt that I needed a bigger screen for a real computer. There is a large number of TFT display on the market but running then on an Arduino is not as easy and standardised as the LCD version.
