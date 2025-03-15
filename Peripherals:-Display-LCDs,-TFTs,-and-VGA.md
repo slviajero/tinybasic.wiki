@@ -82,7 +82,7 @@ These systems use the UTFT graphics library.
 
 ## VGA output
 
-VGA output is currently supported with the FabGL library with ESP32 hardware. Read here for more: [VGA BASIC Computer](https://github.com/slviajero/tinybasic/wiki/Projects:-5.-A-VGA-computer-based-on-ESP32-and-FabGL) 
+VGA output is currently supported with the FabGL library with ESP32 hardware.
 
 ![Mandelbrot2](https://hackster.imgix.net/uploads/attachments/1515131/_PJHTrYaxTK.blob?auto=compress%2Cformat&w=900&h=675&fit=min)
 
@@ -116,7 +116,7 @@ If the code is compiled with VT52 support by setting HASVT52, currently the foll
 * ESC H = 27 72: cursor home 
 * ESC Y x y = 27 80: set cursor to position x-31, y-31. The two values are encoded to be printable and the upper left is 1,1.
 
-These codes work for buffered and unbuffered displays. Please look at https://github.com/slviajero/tinybasic/blob/main/TinyVT52/README.md for the full list of control characters and escape sequences.
+These codes work for buffered and unbuffered displays. 
 
 The display output vector is &2. Typical commands going to the display are 
 
