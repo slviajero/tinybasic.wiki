@@ -149,9 +149,9 @@ Depending on the memory of the board and the features activated up to 64 kB of m
 
 ![TTGO](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4231.png?raw=true)
 
-Here is the hardware spec http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=1083 and this is the software https://github.com/slviajero/FabGL. Plain 16 color VGA including graphics with PS2 keyboard and SD card running supported. Wifi also supported.   
+ 16 color VGA including graphics with PS2 keyboard and SD card running supported. Wifi also supported.  
 
-Please use the new FABLib version with the newest ESP32 core, version 2.0.2 and above.
+Please use the new FABLib versionhttps://github.com/slviajero/FabGL with the newest ESP32 core, version 2.0.2 and above.
 
 48kB of BASIC memory without Wifi and a screen of 640x480 with 16 bit VGA are supported.
 
