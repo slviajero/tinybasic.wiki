@@ -4,7 +4,7 @@ This is my attempt to create a BASIC interpreter from scratch using minimal memo
 
 The program is written in C. The interpreter uses a set of global variables, an own stack and a static memory array for optimal memory use. Unlike many BASIC interpreters, strings are character arrays which stay in one memory location.
 
-Float is fully supported on all platforms with 32 bit accuracy. The full set of logical expresssions with NOT, AND, OR is implemented C style or MS BASIC style.
+Float is fully supported on all platforms with 32 bit and 64 bit accuracy. The full set of logical expresssions with NOT, AND, OR is implemented C style or MS BASIC style. Logical shit like >> and << and bitwise branches with the BIT function have been added. 
 
 The interpreted can be compiled with standard gcc on almost any architecture or in the Arduino IDE.
 
@@ -12,13 +12,13 @@ Read the manual for further infos https://github.com/slviajero/tinybasic/blob/ma
 
 ## Language features in a nutshell
 
-The language is now fully compatible to Palo Alto BASIC and Apple Integer BASIC. Floating point and Dartmouth BASIC language features can be switched on. At the beginning of `language.h` there is a section so switch on features and language sets. 
+The language is now fully compatible to Palo Alto BASIC and Apple Integer BASIC. Floating point and Dartmouth BASIC language features can be switched on. At the beginning of `language.h` there is a section so switch on features and language sets. If you configure nothing here, the interpreter will compile to the maximum possible language set for your target. It will be a tiny integer BASIC on an Arduino AVR168 and a full features bit BASIC on anything with 128kB flash and beyond. 
 
-16bit, 32 bit and 64 bit arithmetic possible with the respective number ranges. 32 bit and 64 bit float is also possible. The internal typedef number_t and the compiler flag HASFLOAT controls this.
+16bit, 32 bit and 64 bit arithmetic possible with the respective number ranges. 32 bit and 64 bit float is also possible. The compiler flag HASFLOAT, HAS64bit, HAS32BITINT control this.
 
 In the Tinybasic variant 26 integer variable A-Z stored in a static array. 
 
-The full language set supports In a heap of dynamic variables is added like in Apple 1 BASIC. Variable names can be either restricted to A-Z[0-9,A-Z] or extended to longer variable names. Default maximum name length in the full language set is 16. Array indices start with 1. Optionally they can be switched to begin with 0. Arrays and strings can be as big as the memory permits.
+The full language set supports In a heap of dynamic variables is added like in Apple 1 BASIC. Variable names can be either restricted to A-Z[0-9,A-Z] or extended to longer variable names. Default maximum name length in the full language set is 32. Array indices start with 1. Optionally they can be switched to begin with 0. Arrays and strings can be as big as the memory permits.
 
 An array @() gives access to the entire fre memory. (See Dr. Wang BASIC in my Wiki). On an Arduino @E() has a similar purpose. It gives access to the EEPROM.
 
@@ -40,7 +40,7 @@ To check the language, all of Ahl's 101 BASIC games have been ported [https://gi
 
 ## Strings and Arrays
 
-Strings are implemented Apple Integer BASIC style. See the manual for more details. In expressions strings can be mixed with numbers (sometimes). This is unusual. `a$=a` assigns the character value of `a` to the first element of the string. `a=a$(1)` also works. Strings can be used as character arrays. The implicit character type is signed which is not surprising as the basic type in C is `signed character`. 
+Strings are implemented Apple Integer BASIC style. See the manual for more details. In expressions strings can be mixed with numbers (sometimes). This is unusual. `A$=A` assigns the character value of `A` to the first element of the string. `A=A$(1)` also works. Strings can be used as character arrays. The implicit character type is signed which is not surprising as the basic type in C is `signed character`. 
 
 Arrays can be at most two dimensional. For this the option HASMULTIDIM needs to be activated at compile time. 
 
@@ -76,15 +76,15 @@ Standalone systems buildable with BASIC range from an Arduino UNO with a LCD dis
 
 ## Weaknesses, know bugs and differences to other BASICs.
 
-Error handling is very tolerant. Many things are allowed that should be forbidden. This is an anarchic piece of software. There are many small inconsistencies.
+Error handling is very tolerant. Many things are allowed that should be forbidden.  
 
-Program storage is not a chained list as in many BASIC interpreters but just a list of tokens. In long programs finding a line .
+Program storage is not a chained list as in many BASIC interpreters but just a list of tokens. In long programs finding a line takes a long time. A cache of jump targets overcomes this problems for the larger MCUs.
 
 There is no exponentiation operator `^` this is replaced by the POW() function. Arrays can only be one dimensional. There are no string arrays. This is done on purpose to keep the memory management extremely simple. 
 
 ## Real time properties
 
-No garbage collector or any other time consuming background tasks are implemented in BASIC. This makes it very stable. Timing is near real time capable on AVR as well as on ESP. 
+No garbage collector or any other time consuming background tasks are implemented in BASIC. This makes it very stable. Timing is near real time capable on AVR as well as on ESP. Typical time frames of token processing in BASIC are between 3 microseconds on an Arduino GIGA, 10 microseconds on a ESP32 and 80 microseconds on an Arduino AVR 8bit system.
 
 ## For further reading 
 
