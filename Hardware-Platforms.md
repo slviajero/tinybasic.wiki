@@ -1,6 +1,8 @@
 ## A word on hardware platforms
 
-The BASIC code is in basic.c with basic.h being the header file for most of the interpreter variables. It was intended from the start to be multi platform. Hardware dependent functions are mostly (but not completely) in hardware-arduino.h. As the different target platforms have different cores and different libraries, precautions are needed. An SD file system library on Arduino 8bit and ESP8266 is different in some aspects. The hardware layer of the interpreter deals with these differences. This part of the code is complex with a lot of heuristics in it. Currently 16 different cores are supported. 
+The BASIC code is in basic.c with basic.h being the header file for most of the interpreter variables. On Arduinos this file is called IotBasic.ino but otherwise identical.
+
+Hardware dependent functions are mostly (but not completely) in runtime.cpp and runtime.h. As the different target platforms have different cores and different libraries, precautions are needed. An SD file system library on Arduino 8bit and ESP8266 is different in some aspects. The hardware layer of the interpreter deals with these differences. This part of the code is complex with a lot of heuristics in it. Currently 16 different cores are supported. 
 
 Main platforms are
 - Mac
@@ -17,24 +19,25 @@ Platforms I occasionally use and test against are
 - ESP32 VGA Fablib systems
 
 Platforms that work but that I test only in major release 
-- Linux
+- Linux 
+- Raspberry PI OS variants with wiring and screen buffer support
 - Windows
 - DOS
 - Seeed Studio Mbed
 - Raspberry PI Pico
 - XMC1100
 - STM32F4FAVE
-- STM32F103xxx (with restrictions, the fake clones have broken USB serial code. UART serial works. 128kB flash variants recommended)
+- STM32F103xxx (128kB flash variants recommended)
 
 ## Arduino
 
 Most genuine Arduino board and their clones are supported. I admire the solid work the Arduino engineers have done to build and integrate these boards with the software.
 
-**Diecimila 168 (EEPROM)**: 512 byte of BASIC memory. Runs a real tiny BASIC. 
+**Diecimila 168 (EEPROM)**: Runs a real tiny BASIC. 
 
 ![Diecimila 168 - real small](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4236.png?raw=true)
 
-The first Arduino board I owned. It has only 1kB of RAM and 512 bytes of EEPROM. It is my test board for real frugal code. Picoserial is used to safe buffer space. This code in integrated in BASIC right now and no addition library is needed.
+The first Arduino board I owned. It has only 1kB of RAM and 512 bytes of EEPROM. It is my test board for real frugal code. Picoserial is used to safe buffer space. This code in integrated in BASIC right now and no addition library is needed. On a 168 the BASIC program will be placed in the EEPROM and the rest of the memory will be used for variables.
 
 **Uno with 328P (EEPROM and LCD Shield), Nano** 
 
@@ -42,9 +45,13 @@ Systems with roughly 1KB of BASIC memory and EEPROM as program storage. Floating
 
 ![Arduino UNO and a LCD Shield](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4211.png?raw=true)
 
-For the LCD shield the standard Arduino Liquidcrystal library is used.  (https://www.arduino.cc/en/Reference/LiquidCrystal). See the projects page (https://github.com/slviajero/tinybasic/wiki/Peripherals:-Display-LCDs,-TFTs,-and-VGA) for more. The Pretzel board libraries for networking are not supported and never will be. There is much better stuff on the market for networking now. 
+Default setting in BASIC 2.0 is to put the BASIC program in the EEPROM and have 500 bytes of RAM for variables.
 
-Larduino with a LTG8F328P Chip aka WEMOS XI aka other names: These boards have no real EEPROM. They use a flash EEPROM emulation. Supported now as well, PICOSERIAL does not work on them. They have a slightly smaller flash which limits the use with peripherals. Very fast. Please use the newest cores from https://github.com/LGTMCU/Larduino_HSP for this. The boards are really fast!
+For the LCD shield the standard Arduino Liquidcrystal library is used.  (https://www.arduino.cc/en/Reference/LiquidCrystal). See the projects page (https://github.com/slviajero/tinybasic/wiki/Peripherals:-Display-LCDs,-TFTs,-and-VGA) for more.  
+
+Larduino with a LTG8F328P Chip aka WEMOS XI aka other names: These boards have no real EEPROM. They use a flash EEPROM emulation. Supported now as well, PICOSERIAL does not work on them. They have a slightly smaller flash which limits the use with peripherals. Please use the newest cores from https://github.com/LGTMCU/Larduino_HSP for this.
+
+The same is true for the Arduino PRO boards. The interpreter fits in but not much more. 
 
 ![Nano Clone](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5705.png)
 
@@ -80,7 +87,7 @@ For SAMD boards, the RTCZero and LowPower library has to be installed from the A
 
 ![Arduino DUE](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4226.png?raw=true)
 
-The 32 bit workhorse of the Arduinos. Ideal for TFT based standalone systems. See https://github.com/slviajero/tinybasic/wiki/Projects:-How-to-use-BASIC-on-Arduinos for an example of a TFT screen. This board requires the Arduino SAM board extension from board manager.
+The first 32 bit workhorse of the Arduinos. Ideal for TFT based standalone systems. See https://github.com/slviajero/tinybasic/wiki/Projects:-How-to-use-BASIC-on-Arduinos for an example of a TFT screen. This board requires the Arduino SAM board extension from board manager.
 
 **Arduino RP2040 aka Raspberry PI Pico**, generic Arduino model with 64 kb BASIC memory.
 
@@ -92,23 +99,23 @@ Supports LittleFS now for an internal filesystem with BASIC. Wifi and MQTT suppo
 
 **Arduino R4 MINIMA and Wifi**
 
-The best platform for BASIC from Arduino. Fully compatible with the UNO boards and shields. There is approximately 26 kB of BASIC memory available with the full floating point BASIC installed. Great for all kind of applications. 
+The best small platform for BASIC from Arduino. Fully compatible with the UNO boards and shields. There is approximately 26 kB of BASIC memory available with the full floating point BASIC installed. Great for all kind of applications. 
 
 The real time clock is supported by BASIC by default. MCUFRIED type parallel display shields are tested successfully (with my patched MCUFRIEND library). Will test more shields and applications for it in the future.
 
 ![R4 boards](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_6817.png)
 
-Wifi is work in progress right now.
+Wifi is fully supported to send MQTT messages.
 
 **Arduino GIGA R1**
 
 Another superb platform for BASIC. Supported so far is USB storage, the real time clock and all core functions of BASIC. Memory is loaded correctly, and of course SPI and displays work. Wifi runs and can sent MQTT messages. 
 
-This is another great board for BASIC. 
+This is another great board for BASIC. Here, 64bit arithmetic makes sense. The board has a build in FPU and is very fast with 64bit objects.
 
 ## ESP8266 and ESP32
 
-The Chinese competition to the Arduino boards. Fast, low cost. Sometimes tricky to use but with a lot of possibilities. Endless hardware variants available. On all ESP boards SPIFFs and Wifi are fully supported. SLEEP works as well. They are ideal to build sensor devices or small standalone computers.
+Fast, low cost. Sometimes tricky to use but with a lot of possibilities. Endless hardware variants available. On all ESP boards SPIFFs and Wifi are fully supported. SLEEP works as well. They are ideal to build sensor devices or small standalone computers.
 
 **ESP8266 NodeMCU**
 
@@ -126,11 +133,11 @@ Read this tutorial to see what can be done with BASIC and one of these boards: h
 
 More info on the board, in particular, the pinout https://cyaninfinite.com/getting-started-with-the-wemos-d1-esp8266-wifi-board/
 
-**ESP32 Wroom and C3**
+**ESP32 Wroom and C3, S3**
 
 ![ESP32 Dev Board](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4501.png)
 
-both variants of ESP32 modules are supported. In addition to this, the interpreter also runs on Espduino modules which are similar to UNOs again.
+most variants of ESP32 modules are supported. In addition to this, the interpreter also runs on Espduino modules which are similar to UNOs again.
 
 **ESP01**
 
@@ -146,9 +153,11 @@ Here is the hardware spec http://www.lilygo.cn/prod_view.aspx?TypeId=50033&Id=10
 
 Please use the new FABLib version with the newest ESP32 core, version 2.0.2 and above.
 
-64kB of BASIC memory without Wifi.
+48kB of BASIC memory without Wifi and a screen of 640x480 with 16 bit VGA are supported.
 
-With Wifi the system cannot be stably powered any more from a standard USB port. It will crash periodically through the brownout detection mechanism. Use a sufficiently powerful external power source instead. Memory management is broken. Only small BASIC memories of 8kB are currently supported with the full VGA resolution.
+With Wifi the system cannot be stably powered any more from a standard USB port. It will crash periodically through the brownout detection mechanism. Use a sufficiently powerful external power source instead. 
+
+Wifi works now (again), depending on the memory reserved for the screen.
 
 ![VGA ESP32 system](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4403.png)
 
@@ -158,7 +167,7 @@ With Wifi the system cannot be stably powered any more from a standard USB port.
 
 ![Seeeduino](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4232.png)
 
-A super cheap, super small but powerful board. Fully supported with BASIC. Projects in preparation.
+A super cheap, super small but powerful board. Fully supported with BASIC. Internal flash is usable as EEPROM emulation. This is a build in component of the interpreter.
 
 https://wiki.seeedstudio.com/Seeeduino-XIAO/
 
@@ -192,14 +201,12 @@ A support for the XMC1100 has been added to the code. These microcontrollers are
 
 ![XMC1100 with external EEPROM](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_5893.png)
 
-Special features of the system like the built-in RTC are not yet supported. 
-
 I build an EEPROM emulation and integrated it to BASIC. See https://github.com/slviajero/XMCEEPROMLib.
-(Thanks to Florian for inspiring this work and giving me the right hints.
+(Thanks to Florian for inspiring this work and giving me the right hints). EEPROM is now build in to the interpreter.
 
 ## STM32F4VE and other STM32 based boards
 
-The STM32F4VE boards with the SD card slot are ideal as a basis for BASIC computer. They are probably the fastest BASIC home computer that you can get. Speed on BASIC command execution is close to 1 Mips. 
+The STM32F4VE boards with the SD card slot are ideal as a basis for BASIC computer. They are probably very fast, just like the Arduino GIGA.
 
 ![STM32F4VE](https://github.com/slviajero/tinybasic/blob/main/docs/img/IMG_4221.png?raw=true)
 
@@ -223,7 +230,7 @@ Framebuffer graphics now supported and Wiring.
 
 ## Supported Arduino / ESP peripherals 
 
-The hardware abstraction file `hardware-arduino.h` has become as big as the BASIC interpreter itself in the meantime. It contains a number of predefined drivers for hardware components. There is (almost) no Arduino library code any more in the basic interpreter `basic.c`. The hardware code includes displays, keyboards and keypads, sensors, networking, filesystems, and other peripherals. 
+The runtime environment `runtime.cpp` has become as big as the BASIC interpreter itself in the meantime. It contains a number of predefined drivers for hardware components. There is (almost) no Arduino library code any more in the basic interpreter `basic.c` or `ÌotBasic.ino`. The hardware code includes displays, keyboards and keypads, sensors, networking, filesystems, and other peripherals. 
 
 ### Displays 
 
@@ -261,11 +268,11 @@ Parallel ILI9886 displays are also supported in the meantime. They are ideal wit
 
 ### Real Time Clocks
 
-Arduino I2C Real Time clocks with a DC3231, DC3232 or DC1307 are supported. If the clocks have an EEPROM they can be integrated as a small file system using the EFS library.
+Arduino I2C Real Time clocks with a DC3231, DC3232 or DC1307 are supported. If the clocks have an EEPROM they can be integrated as a small file system using the EFS library. Internal clocks of many boards are supported by default. All boards also can be used with a clock emulation using the `millis()` function.
 
 ### Input devices
 
-PS2 keyboards and the keypad of the LCD shield are supported. ZX81 keyboards can be used with my ZX81Keyboard library. USB Keyboards are supported on a DUE with a German keymap. This is experimental.
+PS2 keyboards and the keypad of the LCD shield are supported. ZX81 keyboards can be used with my ZX81Keyboard library. USB Keyboards are supported on a DUE with a German keymap. This is experimental. No keymap yet for the GIGA USB keyboard.
 
 ### Networking and Radio
 
@@ -355,7 +362,9 @@ is called the canonical benchmark. These were simpler times. The benchmark is st
 
 All this is timed with millis(). Timing also depends on the language features added and other factors.
 
-Run times quotes in the old Dr. Dobbs were between 2.5 minutes and 10 seconds for old 8080 based BASIC interpreters under CP/M with floating point arithmetic. My Apple I clone with a 1 MHz 6502 and Applesoft (floating point) BASIC needs 26 seconds. It doesn't matter if it runs as a program or interactively. An ATMega 644 clocked down to 1 MHz by using the internal oscillator and floating point runs the benchmark in 31 seconds which is roughly comparable with the Apple 1 clone. The main difference is the memory access code. Applesoft BASIC is written in Assembler and optimised for the 8bit memory access of the 6502 CPU. The BASIC interpreter here has a generic memory access method which works for all kind of architectures. Rewriting the memread() and memwrite() code in assembler would probably speed up the code quite a bit.
+Run times quotes in the old Dr. Dobbs were between 2.5 minutes and 10 seconds for old 8080 based BASIC interpreters under CP/M with floating point arithmetic. My Apple I clone with a 1 MHz 6502 and Applesoft (floating point) BASIC needs 26 seconds. 
+
+An Arduino MEGA runs the benchmark in 2000 ms with floating point arithmetic. Scaled with the CPU frequency this means that it would run at about 30 seconds with 1 MHz clock frequency. This shows that the BASIC interpreter would have been competitive back then in terms of speed. 
 
 ### The timetester and other benchmarks
 
