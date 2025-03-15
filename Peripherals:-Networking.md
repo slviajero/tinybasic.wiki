@@ -8,6 +8,7 @@ Currently, the following network devices are supported:
 * Wifi on ESP32 in station mode
 * Wifi on MKR and RP2040 Arduinos with the WifiNINA library in station mode
 * Arduino Ethernet shields with AVR Mega2560 CPUS using the Arduino Ethernet library.
+* Arduino GIGA
 
 All the network background tasks, yielding, refreshing of DHCP and reconnection are handled by BASIC in the background. 
 
