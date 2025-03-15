@@ -8,7 +8,7 @@ For this tutorial you need any simple Arduino device, a USB cable and the Arduin
 
 ![Mega](https://raw.githubusercontent.com/slviajero/tinybasic/6ef44566d239164623c7a466bda206f7b86b75a6/docs/img/IMG_4210.png)
 
-In the tutorial [https://create.arduino.cc/projecthub/sl001/basic-on-arduinos-5b4e24](https://create.arduino.cc/projecthub/sl001/basic-on-arduinos-5b4e24) you will learn how to install BASIC on Arduinos and how to use it. 
+(to be done, currently in "overhaul")
 
 A plain Arduino will be able to do most of the things you can do with C++. Many of the Arduino standard examples have been ported to BASIC
 
@@ -63,6 +63,8 @@ You need for this step
 Read the tutorial [https://create.arduino.cc/projecthub/sl001/homecomputer-from-scratch-a04fb9](https://create.arduino.cc/projecthub/sl001/homecomputer-from-scratch-a04fb9) to understand how to build this computer.
 
 ## Build an ESP8266 based IoT computer (for less then 10 Euros)
+
+[The 10 Euro IoT Computer With ESP8266](https://www.instructables.com/The-10-Euro-IoT-Computer-With-ESP-8266/)
 
 This project is about building a small IoT computer running with BASIC with low cost components. There is a lot of powerful hardware on the market that can be used for it. Integrating them properly can get a lot of compute power for almost no money. 
 
