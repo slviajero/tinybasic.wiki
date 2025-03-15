@@ -91,6 +91,9 @@ Read the tutorial [https://create.arduino.cc/projecthub/sl001/the-10-euro-iot-co
 
 ## Build a VGA capable computer on ESP32 
 
+
+[A VGA Computer Based on ESP32 and FabGL with Sound](https://www.instructables.com/A-VGA-Computer-Based-on-ESP32-and-FabGL-With-Sound/)
+
 One of the most interesting little hardware devices currently on the market is the TTGO ESP32 VGA board. It has two PS2 connectors for a mouse and a keyboard, a VGA connector and a haedphone jack. Two GPIO pins are still usable and the SPI interface is available to connect further peripherals. 
 
 ![Hardware](https://github.com/slviajero/tinybasic/raw/main/docs/img/IMG_4231.png?raw=true)
