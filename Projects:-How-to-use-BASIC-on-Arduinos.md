@@ -118,7 +118,9 @@ Please go to [https://www.instructables.com/A-VGA-Computer-Based-on-ESP32-and-Fa
 
 ## Build a computer with a small display 
 
-This project is based on an Arduino RP2040 connect. It can go to the internet, drive a small display and has an SD card as mass storage.
+[A standalone RP2040 or MKR1010Wifi Computer with a small display](https://www.instructables.com/A-Arduino-RP2040-Standalone-IoT-Computer-Running-B/)
+
+This project is based on an Arduino RP2040 connect or an MKR1010Wifi. It can go to the internet, drive a small display and has an SD card as mass storage.
 
 ![The small box](https://hackster.imgix.net/uploads/attachments/1504575/_4I1OaUEBg4.blob?auto=compress%2Cformat&w=900&h=675&fit=min)
 
