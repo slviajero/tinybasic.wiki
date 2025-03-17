@@ -8,7 +8,7 @@ For this tutorial you need any simple Arduino device, a USB cable and the Arduin
 
 ![Mega](https://raw.githubusercontent.com/slviajero/tinybasic/6ef44566d239164623c7a466bda206f7b86b75a6/docs/img/IMG_4210.png)
 
-(to be done, currently in "overhaul")
+Check out the tutorial as an epub file: [Basic on Arduino - Introduction](https://www.dropbox.com/scl/fi/z44w5a0z83advhtuxsnbl/BASIConArduinos-Introduction.epub?rlkey=mkcg6777mvydzks3zdpv6dvgf&st=qfsls36c&dl=0)
 
 A plain Arduino will be able to do most of the things you can do with C++. Many of the Arduino standard examples have been ported to BASIC
 
