@@ -27,7 +27,11 @@ Platforms that work but that I test only in major release
 - Raspberry PI Pico
 - XMC1100
 - STM32F4FAVE
+
+Platforms I tested but don't use no more
 - STM32F103xxx (128kB flash variants recommended)
+- STM32 black pill and blue pill and the like
+(Reason: too many problems with drivers and the clones, not a problem of STM but of the pirates)
 
 ## Arduino
 
